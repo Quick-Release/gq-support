@@ -1,6 +1,7 @@
 ## Agent skills
 
-All project skills live in `.agents/skills/`, shared across harnesses. Pi discovers that directory directly; `.claude/skills` is a compatibility symlink for Claude Code. Add or edit skills in the shared directory.
+Agent skills are installed globally in `~/.agents/skills/`. Edit and update
+skills there; user-level harness links share the files across projects.
 
 ### Cross-repository work in T3 Code
 
