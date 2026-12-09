@@ -28,3 +28,16 @@ package-zip/
 runtime-results/
 audit-results/
 secret-scan/
+
+# Agent skills are user-level installs in ~/.agents/skills.
+**/.agents/skills
+**/.claude/skills
+**/.codex/skills
+**/.pi/skills
+**/.github/skills
+**/.opencode/skills
+**/.zcode/skills
+/agent/skills
+skills-lock.json
+.skill-lock.json
+**/.agents/skills.json

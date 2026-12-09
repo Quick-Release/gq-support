@@ -27,3 +27,6 @@ overrides:
   'serialize-javascript@<7.0.3': ^7.0.3 # GHSA-5c6j-r48x-rmvq, via @wordpress/scripts > copy-webpack-plugin
   'sharp@<0.35.5': ^0.35.5 # GHSA-wq5f-xc86-pv6w, via miniflare
   'undici@>=7.0.0 <7.29.1': ^7.29.1 # GHSA-rfgv-xxqx-mfg5, GHSA-w293-vg96-wgc3, via miniflare
+
+  'ws@>=8.0.0 <8.23.0': ^8.23.0 # GHSA-37g9-w4hg-h9qr, via miniflare's pinned ws
+  'websocket-driver@<0.8.3': ^0.8.3 # GHSA-v36f-rjg3-3v46 and related DoS fixes, via sockjs/faye-websocket
