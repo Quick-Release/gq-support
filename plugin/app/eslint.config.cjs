@@ -9,7 +9,7 @@ const defaults = require('@wordpress/scripts/config/eslint.config.cjs');
 module.exports = [
   ...defaults,
   {
-    // The React that the one supported WordPress release (7.2) registers, not the npm devDependency.
+    // The React that the supported WordPress releases (7.1 and 7.2) register, not the npm devDependency.
     settings: { react: { version: '18.3' } },
     // See eslint.config.mjs: needed once both configurations load in one process.
     languageOptions: { parserOptions: { tsconfigRootDir: __dirname } },

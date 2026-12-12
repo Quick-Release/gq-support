@@ -65,17 +65,21 @@ test('a blocking cell may not run another WordPress, or float a plugin on latest
   assert.match(failures, /firefox pins WordPress 7\.0\.8/);
 });
 
-test('the WordPress pin must be an exact release on the declared minor, which is also Tested up to', () => {
+test('the WordPress pin must be an exact release on Tested up to, which may lead Requires at least', () => {
   const floating = copy();
   floating.wordpress = 'latest';
   assert.match(checkPolicy(floating, sources).join('\n'), /pin is latest/);
   const behind = copy();
   behind.wordpress = '7.1.5';
-  assert.match(checkPolicy(behind, sources).join('\n'), /7\.1\.5 is not on the declared minimum 7\.2/);
-  const floor = copy();
-  floor.supported.wordpress = '7.1';
-  assert.match(checkPolicy(floor, sources).join('\n'), /Tested up to 7\.2 differs from Requires at least 7\.1/);
-  assert.match(checkPolicy(manifest, { ...sources, plugin: sources.plugin.replace('Requires at least:  7.2', 'Requires at least:  7.1') }).join('\n'), /Requires at least/);
+  assert.match(checkPolicy(behind, sources).join('\n'), /7\.1\.5 is not on Tested up to 7\.2/);
+  // The commerce Sites stay on the previous minor, so the floor may trail the tested release.
+  assert.equal(manifest.supported.wordpress, '7.1');
+  assert.equal(manifest.supported.testedUpTo, '7.2');
+  assert.deepEqual(checkPolicy(manifest, sources), []);
+  const inverted = copy();
+  inverted.supported.wordpress = '7.3';
+  assert.match(checkPolicy(inverted, sources).join('\n'), /Tested up to 7\.2 is below Requires at least 7\.3/);
+  assert.match(checkPolicy(manifest, { ...sources, plugin: sources.plugin.replace('Requires at least:  7.1', 'Requires at least:  7.2') }).join('\n'), /Requires at least/);
 });
 
 test('Tested up to must be the WordPress minor of the current pull-request endpoint', () => {
@@ -172,7 +176,7 @@ test('a WordPress patch, a new WordPress minor and newer pinned plugins are repo
   const drift = pinDrift(manifest, { wordpress: { ...upstream.wordpress, '7.3': '7.3.0' }, woocommerce: '11.4.0', 'plugin-check': '2.3.0' });
   const text = drift.map((row) => `${row.component} ${row.pinned} → ${row.available}`);
   assert.ok(text.includes('WordPress 7.2.0 → 7.3.0'), text.join('\n'));
-  assert.match(drift[0].note, /Requires at least and Tested up to/);
+  assert.match(drift[0].note, /pin and Tested up to/);
   assert.ok(text.includes('WooCommerce 11.3.0 → 11.4.0'), text.join('\n'));
   assert.ok(text.includes('Plugin Check 2.2.0 → 2.3.0'), text.join('\n'));
   // Patches on older branches are not ours to track: only the latest release is supported.

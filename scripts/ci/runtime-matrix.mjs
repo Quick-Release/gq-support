@@ -80,9 +80,9 @@ export function cellsFor(manifest, tiers) {
 
 /**
  * Declared support must equal what blocking cells execute: widening a range needs a cell that
- * runs it, not only PHPCompatibility or PHPStan configuration. GETQUICK supports only the latest
- * WordPress release, so every blocking cell runs the one pinned core, whose minor is both
- * "Requires at least" and "Tested up to".
+ * runs it, not only PHPCompatibility or PHPStan configuration. Every blocking cell runs the one
+ * pinned core, the latest WordPress release, whose minor is "Tested up to". "Requires at least"
+ * may trail it while Sites that install the plugin are still on the previous minor.
  * @returns {string[]} Failures.
  */
 export function checkPolicy(manifest, sources) {
@@ -108,8 +108,8 @@ export function checkPolicy(manifest, sources) {
   expect('PHPStan phpVersion.max', Number(sources.phpstan.match(/max:\s*(\d+)/)?.[1]), phpId(php.maximum) + 99);
 
   if (!EXACT.test(pin ?? '')) failures.push(`the WordPress pin is ${pin ?? 'missing'}; it must be an exact x.y.z release`);
-  else if (minor(pin) !== floor) failures.push(`the WordPress pin ${pin} is not on the declared minimum ${floor}: only the latest release is supported`);
-  if (testedUpTo !== floor) failures.push(`Tested up to ${testedUpTo} differs from Requires at least ${floor}: only the latest WordPress release is supported`);
+  else if (minor(pin) !== testedUpTo) failures.push(`the WordPress pin ${pin} is not on Tested up to ${testedUpTo}: blocking cells run the latest release`);
+  if (compareVersions(testedUpTo ?? '0', floor ?? '0') < 0) failures.push(`Tested up to ${testedUpTo} is below Requires at least ${floor}`);
 
   const ids = new Set();
   for (const cell of manifest.cells) {
@@ -208,7 +208,7 @@ export function pinDrift(manifest, upstream) {
   if (latest && compareVersions(latest, manifest.wordpress) > 0) {
     const note = minor(latest) === minor(manifest.wordpress)
       ? 'patch release: bump the WordPress pin'
-      : 'new minor: bump the WordPress pin, Requires at least and Tested up to after the full pre-release suite';
+      : 'new minor: bump the WordPress pin and Tested up to after the full pre-release suite';
     drift.push({ component: 'WordPress', pinned: manifest.wordpress, available: latest, note });
   }
   for (const [component, key, latest] of [['WooCommerce', 'woocommerce', upstream.woocommerce], ['Plugin Check', 'pluginCheck', upstream['plugin-check']]]) {
