@@ -1,11 +1,11 @@
 {
-  "$comment": "Supported runtimes and the CI cells that prove them (docs/research/ci-compatibility-and-security-tests.md). GETQUICK supports only the latest WordPress release: `wordpress` is the one exact core every blocking cell runs, and it is bumped (with `supported.wordpress` and `testedUpTo` on a new minor) whenever WordPress ships a release. Change pins only in a reviewed PR; the compatibility workflow's discovery canary reports newer upstream releases. scripts/ci/runtime-matrix.mjs checks this file against the plugin headers and static-analysis ranges.",
+  "$comment": "Supported runtimes and the CI cells that prove them (docs/research/ci-compatibility-and-security-tests.md). `wordpress` is the one exact core every blocking cell runs: the latest WordPress release, bumped (with `testedUpTo` on a new minor) whenever WordPress ships one. `supported.wordpress` is the declared minimum (Requires at least); it may trail `testedUpTo` while GETQUICK Sites that install this plugin are still on the previous minor. Change pins only in a reviewed PR; the compatibility workflow's discovery canary reports newer upstream releases. scripts/ci/runtime-matrix.mjs checks this file against the plugin headers and static-analysis ranges.",
   "supported": {
     "wordpress": "7.1",
-    "testedUpTo": "7.1",
+    "testedUpTo": "7.2",
     "php": { "minimum": "8.0", "maximum": "8.4" }
   },
-  "wordpress": "7.1.4",
+  "wordpress": "7.2.0",
   "tools": {
     "ddev-redis": "v3.0.0",
     "redis-cache": "3.0.0"
