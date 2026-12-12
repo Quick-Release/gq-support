@@ -1,8 +1,8 @@
 === GETQUICK Support ===
 Contributors: getquick
 Tags: support, issue-tracking, bug-report
-Requires at least: 7.1
-Tested up to: 7.1
+Requires at least: 7.2
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 0.1.11
 License: GPLv2 or later
